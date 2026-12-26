@@ -12,7 +12,8 @@
     <link rel="mcp" href="/mcp/server-card" />
     <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
     <style>
-      body {
+      body 
+      
         margin: 0;
         background: var(--aic-ground);
         color: var(--aic-ink);
@@ -57,22 +58,13 @@
   </head>
   <body>
     <main>
-      <h1>Books for every mood</h1>
-      <p>Ask the chat for a book. It searches this shop's catalog with its MCP tool and answers on your own AI account.</p>
-      <p class="frame-notice" hidden>
-        AI Wallet works on top level pages. Open this preview in its own tab to answer with the wallet, or sign in
-        to OpenRouter from the chat.
-      </p>
-      <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Bookshop assistant" credit
-        system="You recommend books from this site's catalog. Search the catalog before each recommendation. Answer in the visitor's language."
-        suggestions='["A calm book for tonight", "An adventure under 320 pages"]'
-        tool-labels='{"search_books": "Searching the catalog"}'></aiconnect-chat>
-    </main>
-    <script>
-      // In an editor's preview frame, such as StackBlitz's, the page says how to reach AI Wallet.
-      if (window.top !== window) {
-        document.querySelector('.frame-notice').hidden = false;
-      }
-    </script>
-  </body>
-</html>
+      <h1>Nutrition Book Finder</h1>
+<p>Explore books on human nutrition, dietetics, public health nutrition and food science. Ask the AI assistant to find resources by subject, topic or reading level.</p>
+<p class="frame-notice" hidden>
+  AI Wallet works on top level pages. Open this preview in its own tab to answer with the wallet, or sign in
+  to OpenRouter from the chat.
+</p>
+<aiconnect-chat variant="inline" mcp="/api/mcp" heading="Nutrition Book Finder" credit
+  system="You are a helpful nutrition and food science book-finding assistant. Search this site's catalogue before recommending any books. Recommend only books returned by the search tool. Explain briefly why each result matches the visitor's request. Do not invent books or bibliographic details. If no books match, say so and suggest a different search topic. You provide educational book recommendations, not personal medical or dietary advice."
+  suggestions='["Find beginner books on human nutrition", "Recommend books on nutritional biochemistry", "Find resources on public health nutrition", "Show me food science books"]'
+  tool-labels='{"search_books": "Searching nutrition books"}'></aiconnect-chat>
